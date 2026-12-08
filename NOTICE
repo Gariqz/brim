@@ -1,0 +1,32 @@
+THIRD-PARTY SOFTWARE NOTICES AND ATTRIBUTIONS
+
+Brim incorporates open-source artwork, reference provider contracts, and UI
+design methodology from the following projects and authors:
+
+1. burakgon/ai-usage-menubar
+   - Repository: https://github.com/burakgon/ai-usage-menubar
+   - License: MIT License
+   - Attribution: Reference macOS menubar UX conventions, quota value coloring
+     thresholds, and 11 official SVG provider marks (`antigravity`,
+     `claude_code`, `codex`, `cursor`, `github_copilot`, `kiro`, `zai`,
+     `grok`, `devin`, `command_code`, `token_harbor`) adapted and rasterized
+     into white-alpha masks under `assets/logos/` (see `assets/logos/ATTRIBUTION.md`).
+
+2. robinebers/openusage
+   - Repository: https://github.com/robinebers/openusage
+   - License: MIT License
+   - Attribution: Reference provider usage API contracts, local credential
+     discovery paths, and multi-provider normalization patterns.
+
+3. unslop Design Discipline
+   - Author: Damir Sokolovsky (@heydamir)
+   - License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+     https://creativecommons.org/licenses/by/4.0/
+   - Attribution: Liquid Glass hierarchy, proportional tabular typography,
+     spacing scale, anti-slop visual craft, and motion restraint principles
+     documented in `DESIGN.md`.
+
+Original Brim source code, Liquid Glass brand marks (`assets/brand/*`), and
+original template icons (`nine_router`, `local_activity`, `openrouter`,
+`gemini_cli`) are Copyright (c) 2026 Ghassan Ariq M. (Gariqz) under the MIT
+License (see `LICENSE`).
