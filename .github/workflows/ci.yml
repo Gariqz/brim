@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows (x64 Direct2D + CLI)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable (MSVC)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run workspace unit tests
+        run: cargo test --workspace
+
+      - name: Build release workspace binaries
+        run: cargo build --release --workspace
+
+      - name: Render and verify all 8 Direct2D proof PNGs
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $p = Start-Process -FilePath '.\target\release\brim.exe' -ArgumentList '--render-proof','proofs-ci' -NoNewWindow -Wait -PassThru
+          if ($p.ExitCode -ne 0) {
+            throw "brim.exe --render-proof exited with $($p.ExitCode)"
+          }
+          $expected = @(
+            '00-brim-splash-dark.png',
+            '00b-brim-splash-light.png',
+            '01-notch-collapsed-dark.png',
+            '02-hero-dark.png',
+            '03-hero-light.png',
+            '04-settings-providers.png',
+            '05-settings-general.png',
+            '06-states-stale-signedout.png'
+          )
+          foreach ($file in $expected) {
+            $path = Join-Path 'proofs-ci' $file
+            if (-not (Test-Path $path) -or (Get-Item $path).Length -eq 0) {
+              throw "Missing or empty proof PNG: $path"
+            }
+          }
+          Write-Host "Verified $($expected.Count) proof PNGs in proofs-ci/"
+
+      - name: Verify brim-cli providers JSON output
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $raw = .\target\release\brim-cli.exe providers --json | Out-String
+          $providers = $raw | ConvertFrom-Json
+          if ($providers.Count -ne 15) {
+            throw "Expected 15 providers in brim-cli providers --json, got $($providers.Count)"
+          }
+          Write-Host "Verified 15 providers from brim-cli.exe providers --json"
+
+      - name: Upload CI proof screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-proofs-ci
+          path: proofs-ci/*.png
+          if-no-files-found: ignore
+
+  macos:
+    name: macOS (Rust CLI + SwiftUI BrimMac)
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable (arm64 + x86_64)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run Rust core & CLI tests
+        run: cargo test -p brim-core -p brim-cli
+
+      - name: Build release brim-cli
+        run: cargo build --release -p brim-cli
+
+      - name: Verify brim-cli providers JSON output
+        run: |
+          ./target/release/brim-cli providers --json | python3 -c "import json, sys; data = json.load(sys.stdin); assert len(data) == 15, f'Expected 15 providers, got {len(data)}'"
+
+      - name: Run Swift tests (BrimMacTests)
+        working-directory: macos
+        run: swift test
+
+      - name: Build Swift release binary (BrimMac)
+        working-directory: macos
+        run: swift build -c release
