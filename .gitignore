@@ -1,0 +1,38 @@
+# Rust & Cargo build outputs
+target/
+**/*.rs.bk
+
+# Swift Package Manager & macOS build artifacts
+.build/
+macos/.build/
+macos/.swiftpm/
+DerivedData/
+
+# Packaged binaries & installers
+release/
+dist/
+*.exe
+*.dmg
+*.app
+*.app/
+*.pdb
+*.msi
+*.zip
+
+# Local runtime state, encrypted credential stores & logs
+*.dpapi
+*.log
+accounts.json
+
+# Ephemeral CI / local proof outputs (committed showcase PNGs in .github/readme/ and assets/ remain tracked)
+proofs-ci/
+proofs/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
