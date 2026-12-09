@@ -24,9 +24,9 @@ dist/
 *.log
 accounts.json
 
-# Ephemeral CI / local proof outputs (committed showcase PNGs in .github/readme/ and assets/ remain tracked)
-proofs-ci/
-proofs/
+# Ephemeral CI / local proof outputs (committed showcase PNGs in .github/readme/ and web/public/assets/proofs/ remain tracked)
+/proofs-ci/
+/proofs/
 
 # Web showcase build & Cloudflare / review artifacts
 web/node_modules/
