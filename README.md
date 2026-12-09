@@ -15,6 +15,9 @@
   <a href="https://github.com/Gariqz/brim/releases">
     <img src="https://img.shields.io/github/v/release/Gariqz/brim?include_prereleases&label=Release&color=0A84FF" alt="Latest release" />
   </a>
+  <a href="https://brim-bg9.pages.dev">
+    <img src="https://img.shields.io/badge/Website-brim--bg9.pages.dev-2AC4D6" alt="Brim Website" />
+  </a>
   <a href="#easy-setup">
     <img src="https://img.shields.io/badge/Windows-x64%20Direct2D-0078D4?logo=windows" alt="Windows x64 Direct2D" />
   </a>
@@ -30,7 +33,10 @@
 </p>
 
 <p align="center">
+  <a href="https://brim-bg9.pages.dev">Website</a> ·
+  <a href="https://brim-bg9.pages.dev/docs">Docs</a> ·
   <a href="#why-brim">Why Brim</a> ·
+  <a href="#hardware-benchmarks">Benchmarks</a> ·
   <a href="#supported-providers">Supported Providers</a> ·
   <a href="#interface-showcase">Showcase</a> ·
   <a href="#architecture">Architecture</a> ·
@@ -66,6 +72,133 @@ Most usage widgets wrap an Electron browser, stall in the background, or force m
   Every request travels directly from your desktop to the provider's official API (or `127.0.0.1` for local proxies). Multi-account tokens are sealed locally with Windows DPAPI (`accounts.dpapi`) or macOS Login Keychain—never transmitted to any third-party relay.
 - **Tactile Liquid Glass Craft:**
   Built on proportional system typography (`Segoe UI Variable` / `SF Pro`) with strict tabular numerals (`tnum`), `cubic-bezier(0.22, 1, 0.36, 1)` 180 ms notch morphing, and automatic Dark, Light, and System appearance matching.
+
+---
+
+<a id="hardware-benchmarks"></a>
+
+## Hardware Benchmarks
+
+Brim and five Windows AI quota utilities were measured across `3 × 60 s` unauthenticated cold-idle runs at `500 ms` intervals (`353–355` samples per target after a `15 s` warmup) on `Windows 11 Pro Build 26200` (`AMD Ryzen 7 9700X`, `31.1 GB RAM`). Each sample tracks the **full recursive Win32 process tree**, including spawned `msedgewebview2.exe` subprocesses alongside the root binary.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/bench-memory-dark.svg" />
+    <img src="./.github/readme/bench-memory-light.svg" width="100%" alt="Windows x64 idle RAM comparison (Private Working Set and Private Commit) across AI coding quota monitors" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/bench-footprint-dark.svg" />
+    <img src="./.github/readme/bench-footprint-light.svg" width="100%" alt="Windows x64 installed disk footprint, process tree count, and steady-state idle CPU comparison" />
+  </picture>
+</p>
+
+| App | Stack | Providers | Idle RAM (Priv WS) | Private Commit | Idle CPU (60s) | Download / Disk | Procs / Threads / Handles |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Brim (Collapsed Idle)** `v0.3.0` | `Rust + Win32 Direct2D / DirectWrite` | `15` | `10.52 MB` | `19.37 MB` | `0.000%` | `2.60 MB / 5.38 MB` | `1 / 17 / 218` |
+| **Brim (Expanded Active)** `v0.3.0` | `Rust + Win32 Direct2D / DirectWrite` | `15` | `11.55 MB` | `22.01 MB` | `0.000%` | `2.60 MB / 5.38 MB` | `1 / 19 / 217` |
+| [Quota Usage Monitor](https://github.com/rozsazoltan/quota-usage-monitor) `v2026.10.2` | `Rust + Win32 / WinUI 3` | `7` | `2.13 MB` | `3.02 MB` | `0.003%` | `24.51 MB / 24.51 MB` | `1 / 10 / 276` |
+| [Claude Account Switcher](https://github.com/SnlperStripes/claude-account-switcher) `v0.7.0` | `Go Native Tray` | `1 (Claude)` | `2.64 MB` | `46.25 MB` | `0.000%` | `7.71 MB / 7.71 MB` | `1 / 7 / 178` |
+| [CodexBar for Windows](https://github.com/dontcallmejames/CodexBar-Windows) `v0.25.8` | `C# / .NET + WinUI 3` | `5` | `30.36 MB` | `85.79 MB` | `0.008%` | `66.03 MB / 167.39 MB` | `1 / 58 / 947` |
+| [Costats](https://github.com/fmdz387/costats) `v1.4.6` | `C# / .NET 10 WPF` | `3` | `111.45 MB` | `130.57 MB` | `0.005%` | `57.90 MB / 63.35 MB` | `1 / 22 / 784` |
+| [Win-CodexBar](https://github.com/nesszer/Win-CodexBar) `v0.70.0` | `Rust + Tauri 2 (WebView2)` | `100+` | `119.47 MB` | `242.47 MB` | `0.016%` | `39.13 MB / 39.13 MB` | `8 / 261 / 4,065` |
+
+> **Why tray-only tools look smaller in working set:** `Quota Usage Monitor` (`2.13 MB` Private WS, `3.02 MB` Commit) and `Claude Account Switcher` (`2.64 MB` Private WS, single provider, `46.25 MB` Go commit) sit lighter in resident working set because both wait as tray-only processes with no visible UI surface rendered at idle (and `Quota Usage Monitor` loads system-shared WinUI libraries not counted in its binary size). Brim renders a full Direct2D + DirectWrite Liquid Glass UI across **15 providers** in `10.52 MB` Private WS when collapsed (`19.37 MB` Commit, `0.000%` median idle CPU) with a `5.38 MB` disk footprint (`4.5x` smaller than `Quota Usage Monitor` at `24.51 MB`, `11.4x` less working-set RAM and `12.5x` less private commit than `Win-CodexBar` Tauri 2/WebView2 at `119.47 MB` / `242.47 MB` across `8` processes). Medians above are rounded to `0.01 MB` (full `0.001 MB` bounds and per-run data are below).
+
+<details>
+<summary><strong>1. Test Rig, Sandbox Isolation &amp; Why Process-Tree Accounting Matters</strong></summary>
+
+- **Test machine (`results-windows-x64.json`):** `Microsoft Windows 11 Pro` (Build `26200`, `64-bit`), `AMD Ryzen 7 9700X 8-Core Processor` (`8` physical cores, `16` logical threads), `31.1 GB` RAM, `AMD Radeon(TM) Graphics`.
+- **Per-run sandbox isolation:** Targets execute serially (`3` trials each: `15 s` warmup + `60 s` sampling at `500 ms` intervals = `117–119` samples per run, `353–355` pooled samples per target). Before each trial, [`bench-windows.ps1`](./benchmarks/bench-windows.ps1) creates a clean folder keyed by `bench-<slug>-r<run>-<rand>` and isolates `USERPROFILE`, `APPDATA`, `LOCALAPPDATA`, `HOME`, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `WEBVIEW2_USER_DATA_FOLDER`, `BRIM_DATA_DIR`, `DOTNET_BUNDLE_EXTRACT_BASE_DIR`, `TEMP`, and `TMP` so apps hold an unauthenticated cold-idle state without touching host tokens or reusing caches. For `Brim (Collapsed Idle)`, the harness posts `VK_ESCAPE` (`0x1B`) around `3.5 s` after launch and asserts the `412x536` to `172x28` window collapse across all 3 trials.
+- **Why full process-tree accounting matters:** Reading only the initial root PID ignores child helpers spawned by webview shells (`msedgewebview2.exe` GPU, network, storage, and renderer processes). On every `500 ms` poll, the harness matches the root PID, staged-directory executables, and processes whose command line contains the run-unique profile marker, recursively traverses `Win32_Process.ParentProcessId`, and excludes PowerShell runner and terminal ancestors (`Get-RunnerAncestorPids`).
+- **Candidate screening exclusions:** `wojtekmaj/ai-usage` exited on startup (`-1073741189`) before completing warmup. `ap08960695/ai-usage-tracker` (Electron) left its renderer deferred in the unauthenticated headless sandbox and was excluded rather than reporting host-only figures.
+
+</details>
+
+<details>
+<summary><strong>2. Raw 3-Run Breakdown (Min / Median / P95 / Max) &amp; Tested Binary SHA-256 Manifest</strong></summary>
+
+#### Pooled Summary (`3` Runs Combined, Exact `0.001 MB`)
+
+| Target | Samples | Priv WS Min / Med / P95 / Max (MB) | Priv Commit Min / Med / P95 / Max (MB) | Total WS Med (MB) | Idle CPU Med / Max (%) | Startup CPU Med (ms) | Procs / Threads (Max) / Handles (Max) |
+| --- | ---: | --- | --- | ---: | --- | ---: | --- |
+| **Brim (Collapsed Idle)** | `355` | `9.477` / `10.523` / `10.691` / `10.691` | `17.469` / `19.367` / `19.668` / `19.668` | `29.441` | `0.000` / `0.000` | `500.000` | `1` / `17` (`19`) / `218` (`219`) |
+| **Brim (Expanded Active)** | `354` | `10.637` / `11.547` / `12.051` / `12.051` | `19.246` / `22.012` / `22.348` / `22.348` | `31.154` | `0.000` / `0.002` | `328.125` | `1` / `19` (`20`) / `217` (`217`) |
+| Quota Usage Monitor | `355` | `2.074` / `2.125` / `2.215` / `2.230` | `2.840` / `3.020` / `3.207` / `3.250` | `17.461` | `0.003` / `0.008` | `62.500` | `1` / `10` (`12`) / `276` (`278`) |
+| Claude Account Switcher | `355` | `2.473` / `2.637` / `2.691` / `2.691` | `46.105` / `46.246` / `46.594` / `46.594` | `12.965` | `0.000` / `0.000` | `15.625` | `1` / `7` (`10`) / `178` (`180`) |
+| CodexBar for Windows | `354` | `29.434` / `30.359` / `31.086` / `31.129` | `84.121` / `85.793` / `85.996` / `86.020` | `121.391` | `0.008` / `0.008` | `390.625` | `1` / `58` (`60`) / `947` (`954`) |
+| Costats | `353` | `95.918` / `111.445` / `112.195` / `112.305` | `114.621` / `130.566` / `131.203` / `131.355` | `245.980` | `0.005` / `0.007` | `1421.875` | `1` / `22` (`25`) / `784` (`794`) |
+| Win-CodexBar | `354` | `117.551` / `119.465` / `120.094` / `120.996` | `236.949` / `242.473` / `243.715` / `245.594` | `497.027` | `0.016` / `0.028` | `2875.000` | `8` / `261` (`267`) / `4065` (`4091`) |
+
+#### Per-Run Telemetry (`21` Individual Trials)
+
+| Target | Run | Samples | Wall (ms) | Startup / Steady CPU (ms) | Idle CPU (%) | Priv WS Min / Med / P95 / Max (MB) | Priv Commit Min / Med / P95 / Max (MB) | Procs / Thr / Hdl |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: |
+| **Brim (Collapsed Idle)** | `1` | `118` | `60034.0` | `625.00` / `0.00` | `0.0000` | `10.668` / `10.684` / `10.691` / `10.691` | `19.340` / `19.367` / `19.375` / `19.375` | `1` / `17` / `218` |
+| **Brim (Collapsed Idle)** | `2` | `119` | `60434.4` | `328.12` / `0.00` | `0.0000` | `9.477` / `9.496` / `9.527` / `9.527` | `17.469` / `17.500` / `17.559` / `17.559` | `1` / `17` / `218` |
+| **Brim (Collapsed Idle)** | `3` | `118` | `60095.9` | `500.00` / `0.00` | `0.0000` | `10.512` / `10.523` / `10.527` / `10.527` | `19.641` / `19.664` / `19.668` / `19.668` | `1` / `19` / `218` |
+| **Brim (Expanded Active)** | `1` | `118` | `60049.7` | `328.12` / `0.00` | `0.0000` | `12.031` / `12.047` / `12.051` / `12.051` | `21.984` / `22.012` / `22.016` / `22.016` | `1` / `19` / `217` |
+| **Brim (Expanded Active)** | `2` | `118` | `60389.2` | `609.38` / `15.62` | `0.0016` | `10.637` / `10.652` / `10.656` / `10.656` | `19.246` / `19.273` / `19.277` / `19.277` | `1` / `16` / `217` |
+| **Brim (Expanded Active)** | `3` | `118` | `60074.5` | `218.75` / `0.00` | `0.0000` | `11.531` / `11.547` / `11.551` / `11.551` | `22.316` / `22.344` / `22.348` / `22.348` | `1` / `20` / `217` |
+| Quota Usage Monitor | `1` | `118` | `60132.2` | `62.50` / `31.25` | `0.0032` | `2.074` / `2.117` / `2.125` / `2.141` | `2.902` / `3.049` / `3.094` / `3.137` | `1` / `10.5` / `276` |
+| Quota Usage Monitor | `2` | `118` | `60021.5` | `93.75` / `78.12` | `0.0081` | `2.074` / `2.109` / `2.121` / `2.121` | `2.840` / `2.914` / `2.926` / `2.926` | `1` / `10` / `276` |
+| Quota Usage Monitor | `3` | `119` | `60495.7` | `46.88` / `15.62` | `0.0016` | `2.168` / `2.203` / `2.215` / `2.230` | `3.020` / `3.121` / `3.207` / `3.250` | `1` / `10` / `276` |
+| Claude Account Switcher | `1` | `119` | `60479.7` | `31.25` / `0.00` | `0.0000` | `2.637` / `2.637` / `2.684` / `2.684` | `46.246` / `46.246` / `46.340` / `46.340` | `1` / `7` / `178` |
+| Claude Account Switcher | `2` | `118` | `60078.1` | `0.00` / `0.00` | `0.0000` | `2.473` / `2.488` / `2.520` / `2.520` | `46.105` / `46.137` / `46.199` / `46.199` | `1` / `7` / `174` |
+| Claude Account Switcher | `3` | `118` | `60023.4` | `15.62` / `0.00` | `0.0000` | `2.645` / `2.645` / `2.691` / `2.691` | `46.500` / `46.500` / `46.594` / `46.594` | `1` / `7` / `180` |
+| CodexBar for Windows | `1` | `118` | `60069.2` | `468.75` / `78.12` | `0.0081` | `29.434` / `29.520` / `29.539` / `29.770` | `84.121` / `84.293` / `84.348` / `84.348` | `1` / `58` / `952` |
+| CodexBar for Windows | `2` | `118` | `60111.6` | `375.00` / `46.88` | `0.0049` | `30.270` / `30.359` / `30.609` / `30.609` | `85.766` / `85.941` / `85.996` / `85.996` | `1` / `58` / `939` |
+| CodexBar for Windows | `3` | `118` | `60038.7` | `390.62` / `78.12` | `0.0081` | `30.672` / `31.086` / `31.129` / `31.129` | `85.219` / `85.922` / `86.020` / `86.020` | `1` / `58` / `947` |
+| Costats | `1` | `118` | `60023.3` | `1421.88` / `46.88` | `0.0049` | `112.109` / `112.172` / `112.305` / `112.305` | `131.020` / `131.148` / `131.355` / `131.355` | `1` / `22` / `785` |
+| Costats | `2` | `117` | `60090.0` | `1609.38` / `15.62` | `0.0016` | `111.402` / `111.445` / `111.551` / `111.551` | `130.445` / `130.566` / `130.777` / `130.777` | `1` / `22` / `784` |
+| Costats | `3` | `118` | `60059.9` | `984.38` / `62.50` | `0.0065` | `95.918` / `95.980` / `96.109` / `96.109` | `114.621` / `114.746` / `114.949` / `114.949` | `1` / `21` / `784` |
+| Win-CodexBar | `1` | `118` | `60066.2` | `3171.88` / `156.25` | `0.0163` | `117.551` / `119.465` / `119.602` / `120.590` | `240.316` / `242.473` / `243.453` / `244.441` | `8` / `261` / `4088` |
+| Win-CodexBar | `2` | `118` | `60079.9` | `2859.38` / `265.62` | `0.0276` | `118.059` / `120.045` / `120.094` / `120.996` | `236.949` / `239.371` / `240.508` / `241.547` | `8` / `259` / `4064` |
+| Win-CodexBar | `3` | `118` | `60057.3` | `2875.00` / `93.75` | `0.0098` | `117.602` / `119.301` / `119.562` / `120.582` | `241.750` / `243.631` / `243.719` / `245.594` | `8` / `260` / `4076` |
+
+#### Tested Binary SHA-256 Manifest
+
+| App | Version | Asset Filename | Download Size | Installed Size (Files) | SHA-256 |
+| --- | --- | --- | ---: | ---: | --- |
+| [Brim](https://github.com/Gariqz/brim/releases/download/v0.3.0/Brim-Windows-x64.zip) | `v0.3.0` | `Brim-Windows-x64.zip` | `2,727,369 B` (`2.60 MB`) | `5,640,310 B` (`5.38 MB`, `5`) | `10142f79d68861938df9caee266004ee0443d49be63e9b8bcb9f94b8eeb64194` |
+| [Quota Usage Monitor](https://github.com/rozsazoltan/quota-usage-monitor/releases/download/v2026.10.2/quota-usage.exe) | `v2026.10.2` | `quota-usage.exe` | `25,703,424 B` (`24.51 MB`) | `25,703,424 B` (`24.51 MB`, `1`) | `e93911e49f80b02d7f1e4a64eaace8c82dd1c00f05498b281f86d49d658562ca` |
+| [Claude Account Switcher](https://github.com/SnlperStripes/claude-account-switcher/releases/download/v0.7.0/claude-account-switcher-windows-amd64.exe) | `v0.7.0` | `claude-account-switcher-windows-amd64.exe` | `8,079,872 B` (`7.71 MB`) | `8,079,872 B` (`7.71 MB`, `1`) | `890931971c6f13ae520a14419531173736a1edc861bbd42d7a8291ac26f71bee` |
+| [CodexBar for Windows](https://github.com/dontcallmejames/CodexBar-Windows/releases/download/v0.25.8/CodexBar-Windows-0.25.8-win-x64.zip) | `v0.25.8` | `CodexBar-Windows-0.25.8-win-x64.zip` | `69,232,503 B` (`66.03 MB`) | `175,521,035 B` (`167.39 MB`, `459`) | `d296f2597c9a800f4d71350605d2ba67d6e92526a51646bf3f1bea71a1c11e00` |
+| [Costats](https://github.com/fmdz387/costats/releases/download/v1.4.6/costats-win-x64-v1.4.6.zip) | `v1.4.6` | `costats-win-x64-v1.4.6.zip` | `60,709,163 B` (`57.90 MB`) | `66,428,575 B` (`63.35 MB`, `4`) | `c2e3f887a25a8f5693ad39eeb0d1b3f359dbcb10075a0d1b12bf097b7df83f92` |
+| [Win-CodexBar](https://github.com/nesszer/Win-CodexBar/releases/download/v0.70.0/CodexBar-0.70.0-portable.exe) | `v0.70.0` | `CodexBar-0.70.0-portable.exe` | `41,027,584 B` (`39.13 MB`) | `41,028,507 B` (`39.13 MB`, `23`) | `6607fa34a68b1aea0bbcf810871a71debca628e95df1c8068a14b45510c54454` |
+
+Raw machine-readable dataset: [`benchmarks/results-windows-x64.json`](./benchmarks/results-windows-x64.json) · Full protocol: [`benchmarks/METHODOLOGY.md`](./benchmarks/METHODOLOGY.md).
+
+</details>
+
+<details>
+<summary><strong>3. macOS-Only Ecosystem Reference (Published Release Footprint &amp; Architecture)</strong></summary>
+
+These four utilities target macOS only and do not ship Windows x64 binaries, so no Windows runtime metrics are reported or extrapolated for them. Only published release artifact sizes and platform notes appear below alongside Brim's macOS architecture (`BrimMac` `NSPanel` SwiftUI + AppKit over the `brim-cli` Rust core, packaged as `Brim-macOS-Universal.dmg`).
+
+| App | Version | Platform Architecture | Published Release Asset | Download Size |
+| --- | --- | --- | --- | ---: |
+| [`steipete/CodexBar`](https://github.com/steipete/CodexBar) | `v0.86.0` | macOS-only Universal menu bar app | Universal `.zip` | `85.69 MB` |
+| [`robinebers/openusage`](https://github.com/robinebers/openusage) | `v0.8.1` | macOS-only menu bar app | `.dmg` | `19.25 MB` |
+| [`hamed-elfayome/Claude-Usage-Tracker`](https://github.com/hamed-elfayome/Claude-Usage-Tracker) | `v3.4.0` | macOS-only menu bar app | `.zip` | `8.93 MB` |
+| [`burakgon/ai-usage-menubar`](https://github.com/burakgon/ai-usage-menubar) | `v0.6.0` | macOS-only menu bar app | `.dmg` | `4.45 MB` |
+
+</details>
+
+<details>
+<summary><strong>4. Reproduce Locally (<code>.\benchmarks\bench-windows.ps1</code>)</strong></summary>
+
+Run the Windows benchmark harness from the repository root in PowerShell (`5.1` or `7+`):
+
+```powershell
+.\benchmarks\bench-windows.ps1 -FetchMissing -CleanupSandbox
+```
+
+The script downloads missing upstream release assets into `%TEMP%\brim-bench-sandbox\downloads`, verifies each file against the SHA-256 digests in [`benchmarks/bench-targets.json`](./benchmarks/bench-targets.json), executes all `7` targets serially (`3 × 60 s` cold-idle runs after `15 s` warmup at `500 ms` intervals), writes [`benchmarks/results-windows-x64.json`](./benchmarks/results-windows-x64.json), and removes the temporary sandbox folder. See [`benchmarks/METHODOLOGY.md`](./benchmarks/METHODOLOGY.md) for metric formulas, kernel timer tick quantization (`15.625 ms`), exclusions, and optional script flags.
+
+</details>
 
 ---
 
@@ -176,6 +309,8 @@ flowchart TB
 <a id="easy-setup"></a>
 
 ## Easy Setup
+
+> Interactive 3D web preview and provider explorer: [brim-bg9.pages.dev](https://brim-bg9.pages.dev) · Hosted documentation: [brim-bg9.pages.dev/docs](https://brim-bg9.pages.dev/docs).
 
 ### Option 1 — 1-Command Source / Release Install Scripts
 
@@ -328,5 +463,6 @@ node ./scripts/generate-logos.mjs
 
 ## License &amp; Credits
 
+- **Website &amp; Docs:** Live web preview at [brim-bg9.pages.dev](https://brim-bg9.pages.dev) and documentation at [brim-bg9.pages.dev/docs](https://brim-bg9.pages.dev/docs).
 - **License:** Licensed under the [MIT License](./LICENSE) — Copyright (c) 2026 Ghassan Ariq M. (Gariqz).
 - **Third-Party Attributions:** See [`NOTICE`](./NOTICE) and [`assets/logos/ATTRIBUTION.md`](./assets/logos/ATTRIBUTION.md) (`burakgon/ai-usage-menubar`, `robinebers/openusage`, and `unslop` CC BY 4.0 by Damir Sokolovsky).
