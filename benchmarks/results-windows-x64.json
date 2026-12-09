@@ -1,0 +1,1054 @@
+{
+    "schema_version":  1,
+    "generated_at_utc":  "2026-12-09T16:06:51Z",
+    "methodology":  {
+                        "runs_per_target":  3,
+                        "warmup_seconds":  15,
+                        "sample_window_seconds":  60,
+                        "sample_interval_ms":  500,
+                        "accounting_scope":  "Full recursive Win32 process tree + isolated WEBVIEW2_USER_DATA_FOLDER / app-directory child matching",
+                        "state_mode":  "Unauthenticated cold-idle in isolated USERPROFILE/APPDATA/LOCALAPPDATA/WEBVIEW2_USER_DATA_FOLDER per run",
+                        "brim_collapsed_trigger":  "PostMessageW WM_KEYDOWN/WM_KEYUP VK_ESCAPE (0x1B) after splash finish (~3.5s) to engage compact_idle notch"
+                    },
+    "environment":  {
+                        "os":  "Microsoft Windows 11 Pro",
+                        "os_build":  "26200",
+                        "arch":  "64-bit",
+                        "cpu":  "AMD Ryzen 7 9700X 8-Core Processor",
+                        "physical_cores":  8,
+                        "logical_cores":  16,
+                        "ram_gb":  31.1,
+                        "gpu":  "AMD Radeon(TM) Graphics"
+                    },
+    "targets":  [
+                    {
+                        "slug":  "brim-collapsed",
+                        "name":  "Brim (Collapsed Idle)",
+                        "repo":  "Gariqz/brim",
+                        "version":  "v0.3.0",
+                        "stack":  "Rust + Win32 Direct2D / DirectWrite",
+                        "providers_supported":  "15",
+                        "highlight":  true,
+                        "artifact":  {
+                                         "filename":  "Brim-Windows-x64.zip",
+                                         "url":  "https://github.com/Gariqz/brim/releases/download/v0.3.0/Brim-Windows-x64.zip",
+                                         "sha256":  "10142f79d68861938df9caee266004ee0443d49be63e9b8bcb9f94b8eeb64194",
+                                         "download_bytes":  2727369,
+                                         "download_mb":  2.6,
+                                         "installed_bytes":  5640310,
+                                         "installed_mb":  5.38,
+                                         "file_count":  5
+                                     },
+                        "summary":  {
+                                        "total_samples":  355,
+                                        "priv_ws_mb":  {
+                                                           "min":  9.477,
+                                                           "median":  10.523,
+                                                           "p95":  10.691,
+                                                           "max":  10.691
+                                                       },
+                                        "priv_commit_mb":  {
+                                                               "min":  17.469,
+                                                               "median":  19.367,
+                                                               "p95":  19.668,
+                                                               "max":  19.668
+                                                           },
+                                        "total_ws_mb":  {
+                                                            "min":  28.395,
+                                                            "median":  29.441,
+                                                            "p95":  29.598,
+                                                            "max":  29.598
+                                                        },
+                                        "idle_cpu_pct":  {
+                                                             "min":  0,
+                                                             "median":  0,
+                                                             "p95":  0,
+                                                             "max":  0
+                                                         },
+                                        "startup_cpu_ms":  {
+                                                               "min":  328.125,
+                                                               "median":  500,
+                                                               "p95":  612.5,
+                                                               "max":  625
+                                                           },
+                                        "processes":  {
+                                                          "min":  1,
+                                                          "median":  1,
+                                                          "p95":  1,
+                                                          "max":  1
+                                                      },
+                                        "threads":  {
+                                                        "min":  16,
+                                                        "median":  17,
+                                                        "p95":  19,
+                                                        "max":  19
+                                                    },
+                                        "handles":  {
+                                                        "min":  218,
+                                                        "median":  218,
+                                                        "p95":  219,
+                                                        "max":  219
+                                                    }
+                                    },
+                        "runs":  [
+                                     {
+                                         "run":  1,
+                                         "samples":  118,
+                                         "wall_ms":  60034,
+                                         "collapse_state":  "412x536->172x28",
+                                         "startup_cpu_ms":  625,
+                                         "steady_cpu_ms":  0,
+                                         "idle_cpu_pct":  0,
+                                         "priv_ws_mb":  {
+                                                            "min":  10.668,
+                                                            "median":  10.684,
+                                                            "p95":  10.691,
+                                                            "max":  10.691
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  19.34,
+                                                                "median":  19.367,
+                                                                "p95":  19.375,
+                                                                "max":  19.375
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  17,
+                                         "handles_median":  218
+                                     },
+                                     {
+                                         "run":  2,
+                                         "samples":  119,
+                                         "wall_ms":  60434.4,
+                                         "collapse_state":  "412x536->172x28",
+                                         "startup_cpu_ms":  328.12,
+                                         "steady_cpu_ms":  0,
+                                         "idle_cpu_pct":  0,
+                                         "priv_ws_mb":  {
+                                                            "min":  9.477,
+                                                            "median":  9.496,
+                                                            "p95":  9.527,
+                                                            "max":  9.527
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  17.469,
+                                                                "median":  17.5,
+                                                                "p95":  17.559,
+                                                                "max":  17.559
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  17,
+                                         "handles_median":  218
+                                     },
+                                     {
+                                         "run":  3,
+                                         "samples":  118,
+                                         "wall_ms":  60095.9,
+                                         "collapse_state":  "412x536->172x28",
+                                         "startup_cpu_ms":  500,
+                                         "steady_cpu_ms":  0,
+                                         "idle_cpu_pct":  0,
+                                         "priv_ws_mb":  {
+                                                            "min":  10.512,
+                                                            "median":  10.523,
+                                                            "p95":  10.527,
+                                                            "max":  10.527
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  19.641,
+                                                                "median":  19.664,
+                                                                "p95":  19.668,
+                                                                "max":  19.668
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  19,
+                                         "handles_median":  218
+                                     }
+                                 ]
+                    },
+                    {
+                        "slug":  "brim-expanded",
+                        "name":  "Brim (Expanded Active)",
+                        "repo":  "Gariqz/brim",
+                        "version":  "v0.3.0",
+                        "stack":  "Rust + Win32 Direct2D / DirectWrite",
+                        "providers_supported":  "15",
+                        "highlight":  true,
+                        "artifact":  {
+                                         "filename":  "Brim-Windows-x64.zip",
+                                         "url":  "https://github.com/Gariqz/brim/releases/download/v0.3.0/Brim-Windows-x64.zip",
+                                         "sha256":  "10142f79d68861938df9caee266004ee0443d49be63e9b8bcb9f94b8eeb64194",
+                                         "download_bytes":  2727369,
+                                         "download_mb":  2.6,
+                                         "installed_bytes":  5640310,
+                                         "installed_mb":  5.38,
+                                         "file_count":  5
+                                     },
+                        "summary":  {
+                                        "total_samples":  354,
+                                        "priv_ws_mb":  {
+                                                           "min":  10.637,
+                                                           "median":  11.547,
+                                                           "p95":  12.051,
+                                                           "max":  12.051
+                                                       },
+                                        "priv_commit_mb":  {
+                                                               "min":  19.246,
+                                                               "median":  22.012,
+                                                               "p95":  22.348,
+                                                               "max":  22.348
+                                                           },
+                                        "total_ws_mb":  {
+                                                            "min":  30.27,
+                                                            "median":  31.154,
+                                                            "p95":  31.668,
+                                                            "max":  31.668
+                                                        },
+                                        "idle_cpu_pct":  {
+                                                             "min":  0,
+                                                             "median":  0,
+                                                             "p95":  0.001,
+                                                             "max":  0.002
+                                                         },
+                                        "startup_cpu_ms":  {
+                                                               "min":  218.75,
+                                                               "median":  328.125,
+                                                               "p95":  581.25,
+                                                               "max":  609.375
+                                                           },
+                                        "processes":  {
+                                                          "min":  1,
+                                                          "median":  1,
+                                                          "p95":  1,
+                                                          "max":  1
+                                                      },
+                                        "threads":  {
+                                                        "min":  15,
+                                                        "median":  19,
+                                                        "p95":  20,
+                                                        "max":  20
+                                                    },
+                                        "handles":  {
+                                                        "min":  217,
+                                                        "median":  217,
+                                                        "p95":  217,
+                                                        "max":  217
+                                                    }
+                                    },
+                        "runs":  [
+                                     {
+                                         "run":  1,
+                                         "samples":  118,
+                                         "wall_ms":  60049.7,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  328.12,
+                                         "steady_cpu_ms":  0,
+                                         "idle_cpu_pct":  0,
+                                         "priv_ws_mb":  {
+                                                            "min":  12.031,
+                                                            "median":  12.047,
+                                                            "p95":  12.051,
+                                                            "max":  12.051
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  21.984,
+                                                                "median":  22.012,
+                                                                "p95":  22.016,
+                                                                "max":  22.016
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  19,
+                                         "handles_median":  217
+                                     },
+                                     {
+                                         "run":  2,
+                                         "samples":  118,
+                                         "wall_ms":  60389.2,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  609.38,
+                                         "steady_cpu_ms":  15.62,
+                                         "idle_cpu_pct":  0.0016,
+                                         "priv_ws_mb":  {
+                                                            "min":  10.637,
+                                                            "median":  10.652,
+                                                            "p95":  10.656,
+                                                            "max":  10.656
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  19.246,
+                                                                "median":  19.273,
+                                                                "p95":  19.277,
+                                                                "max":  19.277
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  16,
+                                         "handles_median":  217
+                                     },
+                                     {
+                                         "run":  3,
+                                         "samples":  118,
+                                         "wall_ms":  60074.5,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  218.75,
+                                         "steady_cpu_ms":  0,
+                                         "idle_cpu_pct":  0,
+                                         "priv_ws_mb":  {
+                                                            "min":  11.531,
+                                                            "median":  11.547,
+                                                            "p95":  11.551,
+                                                            "max":  11.551
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  22.316,
+                                                                "median":  22.344,
+                                                                "p95":  22.348,
+                                                                "max":  22.348
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  20,
+                                         "handles_median":  217
+                                     }
+                                 ]
+                    },
+                    {
+                        "slug":  "claude-account-switcher",
+                        "name":  "Claude Account Switcher",
+                        "repo":  "SnlperStripes/claude-account-switcher",
+                        "version":  "v0.7.0",
+                        "stack":  "Go Native Tray",
+                        "providers_supported":  "1 (Claude)",
+                        "highlight":  false,
+                        "artifact":  {
+                                         "filename":  "claude-account-switcher-windows-amd64.exe",
+                                         "url":  "https://github.com/SnlperStripes/claude-account-switcher/releases/download/v0.7.0/claude-account-switcher-windows-amd64.exe",
+                                         "sha256":  "890931971c6f13ae520a14419531173736a1edc861bbd42d7a8291ac26f71bee",
+                                         "download_bytes":  8079872,
+                                         "download_mb":  7.71,
+                                         "installed_bytes":  8079872,
+                                         "installed_mb":  7.71,
+                                         "file_count":  1
+                                     },
+                        "summary":  {
+                                        "total_samples":  355,
+                                        "priv_ws_mb":  {
+                                                           "min":  2.473,
+                                                           "median":  2.637,
+                                                           "p95":  2.691,
+                                                           "max":  2.691
+                                                       },
+                                        "priv_commit_mb":  {
+                                                               "min":  46.105,
+                                                               "median":  46.246,
+                                                               "p95":  46.594,
+                                                               "max":  46.594
+                                                           },
+                                        "total_ws_mb":  {
+                                                            "min":  12.801,
+                                                            "median":  12.965,
+                                                            "p95":  13.023,
+                                                            "max":  13.023
+                                                        },
+                                        "idle_cpu_pct":  {
+                                                             "min":  0,
+                                                             "median":  0,
+                                                             "p95":  0,
+                                                             "max":  0
+                                                         },
+                                        "startup_cpu_ms":  {
+                                                               "min":  0,
+                                                               "median":  15.625,
+                                                               "p95":  29.688,
+                                                               "max":  31.25
+                                                           },
+                                        "processes":  {
+                                                          "min":  1,
+                                                          "median":  1,
+                                                          "p95":  1,
+                                                          "max":  1
+                                                      },
+                                        "threads":  {
+                                                        "min":  6,
+                                                        "median":  7,
+                                                        "p95":  10,
+                                                        "max":  10
+                                                    },
+                                        "handles":  {
+                                                        "min":  174,
+                                                        "median":  178,
+                                                        "p95":  180,
+                                                        "max":  180
+                                                    }
+                                    },
+                        "runs":  [
+                                     {
+                                         "run":  1,
+                                         "samples":  119,
+                                         "wall_ms":  60479.7,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  31.25,
+                                         "steady_cpu_ms":  0,
+                                         "idle_cpu_pct":  0,
+                                         "priv_ws_mb":  {
+                                                            "min":  2.637,
+                                                            "median":  2.637,
+                                                            "p95":  2.684,
+                                                            "max":  2.684
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  46.246,
+                                                                "median":  46.246,
+                                                                "p95":  46.34,
+                                                                "max":  46.34
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  7,
+                                         "handles_median":  178
+                                     },
+                                     {
+                                         "run":  2,
+                                         "samples":  118,
+                                         "wall_ms":  60078.1,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  0,
+                                         "steady_cpu_ms":  0,
+                                         "idle_cpu_pct":  0,
+                                         "priv_ws_mb":  {
+                                                            "min":  2.473,
+                                                            "median":  2.488,
+                                                            "p95":  2.52,
+                                                            "max":  2.52
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  46.105,
+                                                                "median":  46.137,
+                                                                "p95":  46.199,
+                                                                "max":  46.199
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  7,
+                                         "handles_median":  174
+                                     },
+                                     {
+                                         "run":  3,
+                                         "samples":  118,
+                                         "wall_ms":  60023.4,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  15.62,
+                                         "steady_cpu_ms":  0,
+                                         "idle_cpu_pct":  0,
+                                         "priv_ws_mb":  {
+                                                            "min":  2.645,
+                                                            "median":  2.645,
+                                                            "p95":  2.691,
+                                                            "max":  2.691
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  46.5,
+                                                                "median":  46.5,
+                                                                "p95":  46.594,
+                                                                "max":  46.594
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  7,
+                                         "handles_median":  180
+                                     }
+                                 ]
+                    },
+                    {
+                        "slug":  "quota-usage-monitor",
+                        "name":  "Quota Usage Monitor",
+                        "repo":  "rozsazoltan/quota-usage-monitor",
+                        "version":  "v2026.10.2",
+                        "stack":  "Rust + Win32 / WinUI 3",
+                        "providers_supported":  "7",
+                        "highlight":  false,
+                        "artifact":  {
+                                         "filename":  "quota-usage.exe",
+                                         "url":  "https://github.com/rozsazoltan/quota-usage-monitor/releases/download/v2026.10.2/quota-usage.exe",
+                                         "sha256":  "e93911e49f80b02d7f1e4a64eaace8c82dd1c00f05498b281f86d49d658562ca",
+                                         "download_bytes":  25703424,
+                                         "download_mb":  24.51,
+                                         "installed_bytes":  25703424,
+                                         "installed_mb":  24.51,
+                                         "file_count":  1
+                                     },
+                        "summary":  {
+                                        "total_samples":  355,
+                                        "priv_ws_mb":  {
+                                                           "min":  2.074,
+                                                           "median":  2.125,
+                                                           "p95":  2.215,
+                                                           "max":  2.23
+                                                       },
+                                        "priv_commit_mb":  {
+                                                               "min":  2.84,
+                                                               "median":  3.02,
+                                                               "p95":  3.207,
+                                                               "max":  3.25
+                                                           },
+                                        "total_ws_mb":  {
+                                                            "min":  17.41,
+                                                            "median":  17.461,
+                                                            "p95":  17.551,
+                                                            "max":  17.566
+                                                        },
+                                        "idle_cpu_pct":  {
+                                                             "min":  0.002,
+                                                             "median":  0.003,
+                                                             "p95":  0.008,
+                                                             "max":  0.008
+                                                         },
+                                        "startup_cpu_ms":  {
+                                                               "min":  46.875,
+                                                               "median":  62.5,
+                                                               "p95":  90.625,
+                                                               "max":  93.75
+                                                           },
+                                        "processes":  {
+                                                          "min":  1,
+                                                          "median":  1,
+                                                          "p95":  1,
+                                                          "max":  1
+                                                      },
+                                        "threads":  {
+                                                        "min":  8,
+                                                        "median":  10,
+                                                        "p95":  11,
+                                                        "max":  12
+                                                    },
+                                        "handles":  {
+                                                        "min":  275,
+                                                        "median":  276,
+                                                        "p95":  276,
+                                                        "max":  278
+                                                    }
+                                    },
+                        "runs":  [
+                                     {
+                                         "run":  1,
+                                         "samples":  118,
+                                         "wall_ms":  60132.2,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  62.5,
+                                         "steady_cpu_ms":  31.25,
+                                         "idle_cpu_pct":  0.0032,
+                                         "priv_ws_mb":  {
+                                                            "min":  2.074,
+                                                            "median":  2.117,
+                                                            "p95":  2.125,
+                                                            "max":  2.141
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  2.902,
+                                                                "median":  3.049,
+                                                                "p95":  3.094,
+                                                                "max":  3.137
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  10.5,
+                                         "handles_median":  276
+                                     },
+                                     {
+                                         "run":  2,
+                                         "samples":  118,
+                                         "wall_ms":  60021.5,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  93.75,
+                                         "steady_cpu_ms":  78.12,
+                                         "idle_cpu_pct":  0.0081,
+                                         "priv_ws_mb":  {
+                                                            "min":  2.074,
+                                                            "median":  2.109,
+                                                            "p95":  2.121,
+                                                            "max":  2.121
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  2.84,
+                                                                "median":  2.914,
+                                                                "p95":  2.926,
+                                                                "max":  2.926
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  10,
+                                         "handles_median":  276
+                                     },
+                                     {
+                                         "run":  3,
+                                         "samples":  119,
+                                         "wall_ms":  60495.7,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  46.88,
+                                         "steady_cpu_ms":  15.62,
+                                         "idle_cpu_pct":  0.0016,
+                                         "priv_ws_mb":  {
+                                                            "min":  2.168,
+                                                            "median":  2.203,
+                                                            "p95":  2.215,
+                                                            "max":  2.23
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  3.02,
+                                                                "median":  3.121,
+                                                                "p95":  3.207,
+                                                                "max":  3.25
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  10,
+                                         "handles_median":  276
+                                     }
+                                 ]
+                    },
+                    {
+                        "slug":  "codexbar-windows",
+                        "name":  "CodexBar for Windows",
+                        "repo":  "dontcallmejames/CodexBar-Windows",
+                        "version":  "v0.25.8",
+                        "stack":  "C# / .NET + WinUI 3",
+                        "providers_supported":  "5",
+                        "highlight":  false,
+                        "artifact":  {
+                                         "filename":  "CodexBar-Windows-0.25.8-win-x64.zip",
+                                         "url":  "https://github.com/dontcallmejames/CodexBar-Windows/releases/download/v0.25.8/CodexBar-Windows-0.25.8-win-x64.zip",
+                                         "sha256":  "d296f2597c9a800f4d71350605d2ba67d6e92526a51646bf3f1bea71a1c11e00",
+                                         "download_bytes":  69232503,
+                                         "download_mb":  66.03,
+                                         "installed_bytes":  175521035,
+                                         "installed_mb":  167.39,
+                                         "file_count":  459
+                                     },
+                        "summary":  {
+                                        "total_samples":  354,
+                                        "priv_ws_mb":  {
+                                                           "min":  29.434,
+                                                           "median":  30.359,
+                                                           "p95":  31.086,
+                                                           "max":  31.129
+                                                       },
+                                        "priv_commit_mb":  {
+                                                               "min":  84.121,
+                                                               "median":  85.793,
+                                                               "p95":  85.996,
+                                                               "max":  86.02
+                                                           },
+                                        "total_ws_mb":  {
+                                                            "min":  120.465,
+                                                            "median":  121.391,
+                                                            "p95":  122.363,
+                                                            "max":  122.414
+                                                        },
+                                        "idle_cpu_pct":  {
+                                                             "min":  0.005,
+                                                             "median":  0.008,
+                                                             "p95":  0.008,
+                                                             "max":  0.008
+                                                         },
+                                        "startup_cpu_ms":  {
+                                                               "min":  375,
+                                                               "median":  390.625,
+                                                               "p95":  460.938,
+                                                               "max":  468.75
+                                                           },
+                                        "processes":  {
+                                                          "min":  1,
+                                                          "median":  1,
+                                                          "p95":  1,
+                                                          "max":  1
+                                                      },
+                                        "threads":  {
+                                                        "min":  54,
+                                                        "median":  58,
+                                                        "p95":  59,
+                                                        "max":  60
+                                                    },
+                                        "handles":  {
+                                                        "min":  938,
+                                                        "median":  947,
+                                                        "p95":  954,
+                                                        "max":  954
+                                                    }
+                                    },
+                        "runs":  [
+                                     {
+                                         "run":  1,
+                                         "samples":  118,
+                                         "wall_ms":  60069.2,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  468.75,
+                                         "steady_cpu_ms":  78.12,
+                                         "idle_cpu_pct":  0.0081,
+                                         "priv_ws_mb":  {
+                                                            "min":  29.434,
+                                                            "median":  29.52,
+                                                            "p95":  29.539,
+                                                            "max":  29.77
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  84.121,
+                                                                "median":  84.293,
+                                                                "p95":  84.348,
+                                                                "max":  84.348
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  58,
+                                         "handles_median":  952
+                                     },
+                                     {
+                                         "run":  2,
+                                         "samples":  118,
+                                         "wall_ms":  60111.6,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  375,
+                                         "steady_cpu_ms":  46.88,
+                                         "idle_cpu_pct":  0.0049,
+                                         "priv_ws_mb":  {
+                                                            "min":  30.27,
+                                                            "median":  30.359,
+                                                            "p95":  30.609,
+                                                            "max":  30.609
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  85.766,
+                                                                "median":  85.941,
+                                                                "p95":  85.996,
+                                                                "max":  85.996
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  58,
+                                         "handles_median":  939
+                                     },
+                                     {
+                                         "run":  3,
+                                         "samples":  118,
+                                         "wall_ms":  60038.7,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  390.62,
+                                         "steady_cpu_ms":  78.12,
+                                         "idle_cpu_pct":  0.0081,
+                                         "priv_ws_mb":  {
+                                                            "min":  30.672,
+                                                            "median":  31.086,
+                                                            "p95":  31.129,
+                                                            "max":  31.129
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  85.219,
+                                                                "median":  85.922,
+                                                                "p95":  86.02,
+                                                                "max":  86.02
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  58,
+                                         "handles_median":  947
+                                     }
+                                 ]
+                    },
+                    {
+                        "slug":  "costats",
+                        "name":  "Costats",
+                        "repo":  "fmdz387/costats",
+                        "version":  "v1.4.6",
+                        "stack":  "C# / .NET 10 WPF",
+                        "providers_supported":  "3",
+                        "highlight":  false,
+                        "artifact":  {
+                                         "filename":  "costats-win-x64-v1.4.6.zip",
+                                         "url":  "https://github.com/fmdz387/costats/releases/download/v1.4.6/costats-win-x64-v1.4.6.zip",
+                                         "sha256":  "c2e3f887a25a8f5693ad39eeb0d1b3f359dbcb10075a0d1b12bf097b7df83f92",
+                                         "download_bytes":  60709163,
+                                         "download_mb":  57.9,
+                                         "installed_bytes":  66428575,
+                                         "installed_mb":  63.35,
+                                         "file_count":  4
+                                     },
+                        "summary":  {
+                                        "total_samples":  353,
+                                        "priv_ws_mb":  {
+                                                           "min":  95.918,
+                                                           "median":  111.445,
+                                                           "p95":  112.195,
+                                                           "max":  112.305
+                                                       },
+                                        "priv_commit_mb":  {
+                                                               "min":  114.621,
+                                                               "median":  130.566,
+                                                               "p95":  131.203,
+                                                               "max":  131.355
+                                                           },
+                                        "total_ws_mb":  {
+                                                            "min":  227.219,
+                                                            "median":  245.98,
+                                                            "p95":  246.324,
+                                                            "max":  246.426
+                                                        },
+                                        "idle_cpu_pct":  {
+                                                             "min":  0.002,
+                                                             "median":  0.005,
+                                                             "p95":  0.006,
+                                                             "max":  0.007
+                                                         },
+                                        "startup_cpu_ms":  {
+                                                               "min":  984.375,
+                                                               "median":  1421.875,
+                                                               "p95":  1590.625,
+                                                               "max":  1609.375
+                                                           },
+                                        "processes":  {
+                                                          "min":  1,
+                                                          "median":  1,
+                                                          "p95":  1,
+                                                          "max":  1
+                                                      },
+                                        "threads":  {
+                                                        "min":  18,
+                                                        "median":  22,
+                                                        "p95":  25,
+                                                        "max":  25
+                                                    },
+                                        "handles":  {
+                                                        "min":  782,
+                                                        "median":  784,
+                                                        "p95":  793,
+                                                        "max":  794
+                                                    }
+                                    },
+                        "runs":  [
+                                     {
+                                         "run":  1,
+                                         "samples":  118,
+                                         "wall_ms":  60023.3,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  1421.88,
+                                         "steady_cpu_ms":  46.88,
+                                         "idle_cpu_pct":  0.0049,
+                                         "priv_ws_mb":  {
+                                                            "min":  112.109,
+                                                            "median":  112.172,
+                                                            "p95":  112.305,
+                                                            "max":  112.305
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  131.02,
+                                                                "median":  131.148,
+                                                                "p95":  131.355,
+                                                                "max":  131.355
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  22,
+                                         "handles_median":  785
+                                     },
+                                     {
+                                         "run":  2,
+                                         "samples":  117,
+                                         "wall_ms":  60090,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  1609.38,
+                                         "steady_cpu_ms":  15.62,
+                                         "idle_cpu_pct":  0.0016,
+                                         "priv_ws_mb":  {
+                                                            "min":  111.402,
+                                                            "median":  111.445,
+                                                            "p95":  111.551,
+                                                            "max":  111.551
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  130.445,
+                                                                "median":  130.566,
+                                                                "p95":  130.777,
+                                                                "max":  130.777
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  22,
+                                         "handles_median":  784
+                                     },
+                                     {
+                                         "run":  3,
+                                         "samples":  118,
+                                         "wall_ms":  60059.9,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  984.38,
+                                         "steady_cpu_ms":  62.5,
+                                         "idle_cpu_pct":  0.0065,
+                                         "priv_ws_mb":  {
+                                                            "min":  95.918,
+                                                            "median":  95.98,
+                                                            "p95":  96.109,
+                                                            "max":  96.109
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  114.621,
+                                                                "median":  114.746,
+                                                                "p95":  114.949,
+                                                                "max":  114.949
+                                                            },
+                                         "procs_median":  1,
+                                         "procs_max":  1,
+                                         "threads_median":  21,
+                                         "handles_median":  784
+                                     }
+                                 ]
+                    },
+                    {
+                        "slug":  "win-codexbar",
+                        "name":  "Win-CodexBar",
+                        "repo":  "nesszer/Win-CodexBar",
+                        "version":  "v0.70.0",
+                        "stack":  "Rust + Tauri 2 (WebView2)",
+                        "providers_supported":  "100+",
+                        "highlight":  false,
+                        "artifact":  {
+                                         "filename":  "CodexBar-0.70.0-portable.exe",
+                                         "url":  "https://github.com/nesszer/Win-CodexBar/releases/download/v0.70.0/CodexBar-0.70.0-portable.exe",
+                                         "sha256":  "6607fa34a68b1aea0bbcf810871a71debca628e95df1c8068a14b45510c54454",
+                                         "download_bytes":  41027584,
+                                         "download_mb":  39.13,
+                                         "installed_bytes":  41028507,
+                                         "installed_mb":  39.13,
+                                         "file_count":  23
+                                     },
+                        "summary":  {
+                                        "total_samples":  354,
+                                        "priv_ws_mb":  {
+                                                           "min":  117.551,
+                                                           "median":  119.465,
+                                                           "p95":  120.094,
+                                                           "max":  120.996
+                                                       },
+                                        "priv_commit_mb":  {
+                                                               "min":  236.949,
+                                                               "median":  242.473,
+                                                               "p95":  243.715,
+                                                               "max":  245.594
+                                                           },
+                                        "total_ws_mb":  {
+                                                            "min":  488.305,
+                                                            "median":  497.027,
+                                                            "p95":  499.695,
+                                                            "max":  500.285
+                                                        },
+                                        "idle_cpu_pct":  {
+                                                             "min":  0.01,
+                                                             "median":  0.016,
+                                                             "p95":  0.026,
+                                                             "max":  0.028
+                                                         },
+                                        "startup_cpu_ms":  {
+                                                               "min":  2859.375,
+                                                               "median":  2875,
+                                                               "p95":  3142.188,
+                                                               "max":  3171.875
+                                                           },
+                                        "processes":  {
+                                                          "min":  8,
+                                                          "median":  8,
+                                                          "p95":  8,
+                                                          "max":  8
+                                                      },
+                                        "threads":  {
+                                                        "min":  242,
+                                                        "median":  261,
+                                                        "p95":  267,
+                                                        "max":  267
+                                                    },
+                                        "handles":  {
+                                                        "min":  3890,
+                                                        "median":  4065,
+                                                        "p95":  4090,
+                                                        "max":  4091
+                                                    }
+                                    },
+                        "runs":  [
+                                     {
+                                         "run":  1,
+                                         "samples":  118,
+                                         "wall_ms":  60066.2,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  3171.88,
+                                         "steady_cpu_ms":  156.25,
+                                         "idle_cpu_pct":  0.0163,
+                                         "priv_ws_mb":  {
+                                                            "min":  117.551,
+                                                            "median":  119.465,
+                                                            "p95":  119.602,
+                                                            "max":  120.59
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  240.316,
+                                                                "median":  242.473,
+                                                                "p95":  243.453,
+                                                                "max":  244.441
+                                                            },
+                                         "procs_median":  8,
+                                         "procs_max":  8,
+                                         "threads_median":  261,
+                                         "handles_median":  4088
+                                     },
+                                     {
+                                         "run":  2,
+                                         "samples":  118,
+                                         "wall_ms":  60079.9,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  2859.38,
+                                         "steady_cpu_ms":  265.62,
+                                         "idle_cpu_pct":  0.0276,
+                                         "priv_ws_mb":  {
+                                                            "min":  118.059,
+                                                            "median":  120.045,
+                                                            "p95":  120.094,
+                                                            "max":  120.996
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  236.949,
+                                                                "median":  239.371,
+                                                                "p95":  240.508,
+                                                                "max":  241.547
+                                                            },
+                                         "procs_median":  8,
+                                         "procs_max":  8,
+                                         "threads_median":  259,
+                                         "handles_median":  4064
+                                     },
+                                     {
+                                         "run":  3,
+                                         "samples":  118,
+                                         "wall_ms":  60057.3,
+                                         "collapse_state":  null,
+                                         "startup_cpu_ms":  2875,
+                                         "steady_cpu_ms":  93.75,
+                                         "idle_cpu_pct":  0.0098,
+                                         "priv_ws_mb":  {
+                                                            "min":  117.602,
+                                                            "median":  119.301,
+                                                            "p95":  119.562,
+                                                            "max":  120.582
+                                                        },
+                                         "priv_commit_mb":  {
+                                                                "min":  241.75,
+                                                                "median":  243.631,
+                                                                "p95":  243.719,
+                                                                "max":  245.594
+                                                            },
+                                         "procs_median":  8,
+                                         "procs_max":  8,
+                                         "threads_median":  260,
+                                         "handles_median":  4076
+                                     }
+                                 ]
+                    }
+                ]
+}
