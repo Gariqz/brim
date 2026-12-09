@@ -2,6 +2,7 @@
   "name": "brim-web",
   "private": true,
   "version": "0.3.0",
+  "homepage": "https://brim-bg9.pages.dev",
   "type": "module",
   "scripts": {
     "sync-assets": "node scripts/sync-assets.mjs",

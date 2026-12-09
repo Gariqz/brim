@@ -99,8 +99,8 @@ export function createHeader(onNavigate: (target: string) => void): HeaderHandle
 
   const navEntries: ReadonlyArray<{ label: string; href: string; match: 'home' | 'docs' | 'hash' }> = [
     { label: 'Showcase', href: '/#showcase', match: 'hash' },
+    { label: 'Benchmarks', href: '/#benchmarks', match: 'hash' },
     { label: 'Providers', href: '/#providers', match: 'hash' },
-    { label: 'Install', href: '/#download', match: 'hash' },
     { label: 'Docs', href: '/docs', match: 'docs' },
   ];
 
@@ -148,6 +148,7 @@ export function createHeader(onNavigate: (target: string) => void): HeaderHandle
   const mobileLinks: ReadonlyArray<{ label: string; href: string; external?: boolean }> = [
     { label: 'Showcase', href: '/#showcase' },
     { label: '15 Providers', href: '/#providers' },
+    { label: 'Benchmarks', href: '/#benchmarks' },
     { label: 'Install Brim', href: '/#download' },
     { label: 'Documentation', href: '/docs' },
     { label: 'GitHub Releases', href: RELEASE_INFO.releaseUrl, external: true },

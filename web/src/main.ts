@@ -9,6 +9,7 @@ import './styles/docs.css';
 
 import { mountProviderExplorer } from './components/provider-explorer';
 import { createScrollEngine, type ScrollEngineController } from './motion/scroll-engine';
+import { createBenchmarksSection } from './sections/benchmarks';
 import { createCarouselSection } from './sections/carousel';
 import { createFooter } from './sections/footer';
 import { createHeader } from './sections/header';
@@ -141,6 +142,7 @@ function bootstrap(): void {
     const hero = createHeroSection((target) => navigate(target));
     const carousel = createCarouselSection();
     const providers = createProviderSection(mountProviderExplorer);
+    const benchmarks = createBenchmarksSection();
     const installers = createInstallersSection((target) => navigate(target));
 
     const landingMain = document.createElement('main');
@@ -150,6 +152,7 @@ function bootstrap(): void {
       hero.element,
       carousel.element,
       providers.element,
+      benchmarks.element,
       installers.element,
     );
 
@@ -177,6 +180,7 @@ function bootstrap(): void {
       hero.destroy();
       carousel.destroy();
       providers.destroy();
+      benchmarks.destroy();
       installers.destroy();
     };
 
