@@ -63,6 +63,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "brim-installer"
+version = "0.3.0"
+dependencies = [
+ "brim-core",
+ "flate2",
+ "sha2",
+ "windows",
+ "windows-numerics",
+]
+
+[[package]]
 name = "brim-win"
 version = "0.3.0"
 dependencies = [

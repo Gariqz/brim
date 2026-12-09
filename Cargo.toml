@@ -4,6 +4,7 @@ members = [
     "crates/brim-core",
     "crates/brim-cli",
     "crates/brim-win",
+    "crates/brim-installer",
 ]
 
 [workspace.package]
