@@ -164,8 +164,10 @@ flowchart TB
 | --- | --- | --- |
 | [`crates/brim-core`](./crates/brim-core) | Rust | 15 `UsageProvider` implementations, scoped concurrent `RefreshManager`, DPAPI/Keychain store, atomic `config.json`, `ThemePalette`, `MotionState`, `HoverIntent` |
 | [`crates/brim-win`](./crates/brim-win) | Rust + Win32 / Direct2D | Native Windows dynamic notch (`brim.exe`), tray menu, loopback OAuth helper, `--render-proof` PNG pipeline |
+| [`crates/brim-installer`](./crates/brim-installer) | Rust + Win32 / Direct2D | Custom Liquid Glass Windows installer & uninstaller (`Brim-Setup-x64.exe`) with live provider pre-scan and SHA-256 verification |
 | [`crates/brim-cli`](./crates/brim-cli) | Rust | Scriptable CLI & macOS JSON bridge (`snapshot`, `providers`, `config`, `doctor`, `version`) |
 | [`macos`](./macos) | Swift 5.10 + SwiftUI / AppKit | Native macOS 13+ `NSStatusItem` & notch-aware `NSPanel` (`BrimMac`), `CoreBridge`, `LaunchAgentManager` |
+| [`web`](./web) | Vite + TypeScript + Three.js + GSAP/Lenis | Interactive 3D Liquid Glass showcase, scroll-linked carousel, 15-provider explorer, and `/docs` reader for Cloudflare Pages |
 
 > Deep dive into rendering, concurrency, and JSON schemas in [`docs/architecture.md`](./docs/architecture.md) and [`DESIGN.md`](./DESIGN.md).
 
@@ -204,8 +206,9 @@ This builds `brim-cli` and `BrimMac`, assembles `~/Applications/Brim.app` with b
 
 Download from [**GitHub Releases**](https://github.com/Gariqz/brim/releases):
 
-- **Windows x64:** `Brim-Windows-x64.zip` (`brim.exe`, `brim-cli.exe`, `README.md`, `LICENSE`, `NOTICE`)
-- **macOS Universal (`arm64` + `x86_64`):** `Brim-macOS-Universal.dmg` (drag `Brim.app` into `Applications`)
+- **Windows Interactive Installer (`x64`):** `Brim-Setup-x64.exe` (custom Direct2D Liquid Glass setup with live tool detection, Start Menu shortcut, User PATH, Windows Installed Apps uninstaller, and SHA-256 verification)
+- **Windows Portable Archive (`x64`):** `Brim-Windows-x64.zip` (`brim.exe`, `brim-cli.exe`, `README.md`, `LICENSE`, `NOTICE`)
+- **macOS Universal (`arm64` + `x86_64`):** `Brim-macOS-Universal.dmg` (custom Liquid Glass drag-to-Applications DMG built by CI / `./scripts/package-macos-dmg.sh`)
 - **Checksums:** Verify archive integrity against `SHA256SUMS.txt` (`sha256sum -c SHA256SUMS.txt` or `Get-FileHash`).
 
 ### Quick Verification (`brim-cli doctor`)
