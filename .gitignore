@@ -28,6 +28,12 @@ accounts.json
 proofs-ci/
 proofs/
 
+# Web showcase build & Cloudflare / review artifacts
+web/node_modules/
+web/dist/
+web/.wrangler/
+.impeccable/
+
 # OS & editor clutter
 .DS_Store
 Thumbs.db

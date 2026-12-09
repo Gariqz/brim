@@ -1,0 +1,192 @@
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, var(--glass-shell-top), var(--glass-shell-bottom));
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 var(--rim-top), var(--shadow-glass);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+.glass-card {
+  background: linear-gradient(180deg, var(--glass-card-top), var(--glass-card-bottom));
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 1px 0 var(--rim-soft), var(--shadow-card);
+}
+
+/* Shared segmented pill group & buttons (used by Stage, Explorer, and Docs) */
+.pill-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--glass-capsule);
+  border: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-brim),
+    border-color var(--dur-fast) var(--ease-brim),
+    color var(--dur-fast) var(--ease-brim),
+    transform var(--dur-fast) var(--ease-brim);
+}
+
+.pill-btn:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.pill-btn:active {
+  transform: scale(0.98);
+}
+
+.pill-btn.is-active {
+  background: var(--accent-blue-fill);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.pill-btn.is-active:hover {
+  background: var(--accent-blue-fill-hover);
+  color: #ffffff;
+}
+
+/* Standalone primary / secondary buttons */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--dur-fast) var(--ease-brim),
+    border-color var(--dur-fast) var(--ease-brim),
+    color var(--dur-fast) var(--ease-brim),
+    transform var(--dur-fast) var(--ease-brim);
+}
+
+.btn-primary {
+  background: var(--ink-primary);
+  color: var(--bg-page);
+  box-shadow: inset 0 1px 0 #ffffff, 0 8px 20px rgba(3, 5, 10, 0.32);
+}
+
+.btn-primary:hover {
+  background: #ffffff;
+  color: var(--bg-deep);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: var(--glass-capsule);
+  border-color: var(--hairline-strong);
+  color: var(--ink-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:hover {
+  background: var(--glass-capsule-hover);
+  border-color: rgba(245, 245, 247, 0.24);
+  color: var(--ink-primary);
+}
+
+/* Shared inline copy button used across Explorer, Installers, and Docs */
+.pe-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  flex-shrink: 0;
+  transition:
+    background-color var(--dur-fast) var(--ease-brim),
+    border-color var(--dur-fast) var(--ease-brim),
+    color var(--dur-fast) var(--ease-brim);
+}
+
+.pe-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: var(--hairline-strong);
+  color: var(--ink-primary);
+}
+
+.pe-copy-btn[data-copied='true'] {
+  background: rgba(48, 209, 88, 0.14);
+  border-color: rgba(48, 209, 88, 0.36);
+  color: #6ee78e;
+}
+
+.pe-empty {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.pe-empty p {
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.pe-empty .pill-btn {
+  background: var(--glass-capsule);
+  border-color: var(--hairline-strong);
+  color: var(--ink-primary);
+}
